@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f0e8;
+    --yellow: #ffcc00;
+    --red: #e63b2e;
+    --blue: #0055ff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  ::selection {
+    background-color: var(--yellow);
+    color: var(--ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+    border-left: 2px solid var(--ink);
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: var(--ink);
+    border-left: 2px solid var(--paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border: 2px solid var(--paper);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+  }
+}
+
+@layer components {
+  .brutal-border {
+    border: 3px solid var(--ink);
+  }
+  .dark .brutal-border {
+    border-color: var(--paper);
+  }
+
+  .brutal-border-thick {
+    border: 4px solid var(--ink);
+  }
+  .dark .brutal-border-thick {
+    border-color: var(--paper);
+  }
+
+  .brutal-shadow {
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .dark .brutal-shadow {
+    box-shadow: 4px 4px 0 var(--paper);
+  }
+
+  .brutal-shadow-lg {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .dark .brutal-shadow-lg {
+    box-shadow: 6px 6px 0 var(--paper);
+  }
+
+  .brutal-btn {
+    @apply brutal-border font-display font-bold uppercase tracking-wider px-6 py-3 transition-all duration-150 inline-flex items-center gap-2;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .dark .brutal-btn {
+    box-shadow: 4px 4px 0 var(--paper);
+  }
+  .brutal-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .dark .brutal-btn:hover {
+    box-shadow: 2px 2px 0 var(--paper);
+  }
+  .brutal-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .brutal-card {
+    @apply brutal-border bg-paper transition-all duration-150;
+  }
+  .dark .brutal-card {
+    background-color: var(--ink);
+  }
+
+  .brutal-input {
+    @apply bg-transparent brutal-border border-b-3 border-l-0 border-r-0 border-t-0 px-3 py-2 font-mono focus:outline-none;
+  }
+
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-widest;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .clip-tag {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hard cut slide */
+.slide-cut {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease-out;
+}
+.slide-cut.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Packet animation along pipeline */
+@keyframes packetMove {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+/* Loading screen */
+@keyframes blockLoad {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
